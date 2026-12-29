@@ -1,6 +1,6 @@
 # Weights to revisit · 权重待补
 
-[Home](../README.md) · [中文](../README.zh-CN.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)
+[中文首页](../README.md) · [English](../README.en.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)
 
 Papers with an identified implementation that still need a model link, a version check or another component.
 

@@ -1,6 +1,6 @@
 # OCC Paper Atlas
 
-[中文](README.zh-CN.md) · [Browse model files](guides/files.md) · [Evidence guide](guides/evidence.md) · [CSV](data/papers.csv) · [Contribute](CONTRIBUTING.md)
+[中文](README.md) · [Browse model files](guides/files.md) · [Evidence guide](guides/evidence.md) · [CSV](data/papers.csv) · [Contribute](CONTRIBUTING.md)
 
 Find 3D and 4D occupancy papers, their implementations, and the evidence behind individual checkpoint links. The index covers **{total} papers**, including **{sources} with source code identified** and **{verified} with a model file check**. Last review on {day}.
 

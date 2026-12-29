@@ -1,6 +1,6 @@
 # 4D occupancy, forecasting and generation · 四维占据、预测与生成
 
-[Home](../README.md) · [中文](../README.zh-CN.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)
+[中文首页](../README.md) · [English](../README.en.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)
 
 
 

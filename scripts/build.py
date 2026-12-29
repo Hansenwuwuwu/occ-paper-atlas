@@ -71,7 +71,7 @@ def count(rs):
 def indexrow(label,rs):
     return '| '+label+' | '+' | '.join(map(str,count(rs)))+' |'
 def page(label,rs,intro=''):
-    lines=['# '+label,'','[Home](../README.md) · [中文](../README.zh-CN.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)','',intro,'']
+    lines=['# '+label,'','[中文首页](../README.md) · [English](../README.en.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)','',intro,'']
     nt,ns,nf=count(rs)
     lines += [f'**{nt} papers** · {ns} with an identified implementation · {nf} with a file check','',
         'A file check covers one representative artifact. Check version and modality before use. Some model links initiate downloads.','']
@@ -113,7 +113,9 @@ def render(rows):
         year=' · '.join(f'[{y}](years/{y}.md) ({n})' for y,n in sorted(Counter(r['year'] for r in rows).items(),reverse=True))
         nt,ns,nf=count(rows)
         fields=dict(strong=len(strong),topics='\n'.join(topic),lenses=' · '.join(extra),years=year,total=nt,sources=ns,verified=nf,day=max(r['reviewed'] for r in rows))
-        output['README.zh-CN.md' if cn else 'README.md']=tpl.format(**fields)
+        output['README.md' if cn else 'README.en.md']=tpl.format(**fields)
+    # Keep previously shared Chinese links working.
+    output['README.zh-CN.md']=output['README.md']
     data=json.dumps([dict(r,tags=lens(r)) for r in rows],ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     output['index.html']=(ROOT/'templates/explorer.html').read_text().replace('__DATA__',data)
     return output

@@ -1,6 +1,6 @@
 # Reading the evidence · 核查说明
 
-[Atlas](../README.md) · [中文索引](../README.zh-CN.md) · [Data](../data/papers.csv)
+[中文首页](../README.md) · [English](../README.en.md) · [Data](../data/papers.csv)
 
 ## What was checked
 

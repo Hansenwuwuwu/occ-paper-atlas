@@ -1,6 +1,6 @@
 # Downstream tasks using occupancy · 占据表示的下游应用
 
-[Home](../README.md) · [中文](../README.zh-CN.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)
+[中文首页](../README.md) · [English](../README.en.md) · [Evidence guide](../guides/evidence.md) · [CSV](../data/papers.csv)
 
 
 

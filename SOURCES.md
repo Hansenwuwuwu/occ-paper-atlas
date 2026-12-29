@@ -1,6 +1,6 @@
 # Sources and reuse
 
-[Atlas](README.md) · [Evidence guide](guides/evidence.md)
+[中文首页](README.md) · [English](README.en.md) · [Evidence guide](guides/evidence.md)
 
 The catalog contains bibliographic facts, project locators, and short availability observations. It excludes paper abstracts, mirrored model files, original repository code, sign-in data, access codes and private experiment records.
 
