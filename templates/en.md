@@ -1,30 +1,41 @@
-# OCC Paper Atlas
+# OCC Paper Atlas · Conference and journal papers
 
-[中文](README.md) · [Browse model files](guides/files.md) · [Evidence guide](guides/evidence.md) · [CSV](data/papers.csv) · [Contribute](CONTRIBUTING.md)
+**{total} papers** from {period} on 3D occupancy, semantic scene completion, 4D forecasting, world models, and robotic mapping. The collection focuses on leading computer vision, machine learning and robotics conferences and journals.
 
-Find 3D and 4D occupancy papers, their implementations, and the evidence behind individual checkpoint links. The index covers **{total} papers**, including **{sources} with source code identified** and **{verified} with a model file check**. Last review on {day}.
+[Conference papers · {conferences}](venues/conferences.md) · [Journal papers · {journals}](venues/journals.md) · [Offline explorer](index.html) · [CSV](data/papers.csv) · [中文](README.md)
 
-## Start with a task
+## Browse by confidence in reproduction resources
+
+Select a tier to see all its papers, or a number to narrow it to conferences or journals.
+
+{confidence}
+
+These tiers describe public resources. Research quality, runtime compatibility and benchmark scores require separate assessment.
+
+## Browse by venue
+
+{venues}
+
+Each paper counts once. [SAILOR](https://doi.org/10.1145/3618370) appears under both SIGGRAPH Asia and TOG in the source records and counts toward SIGGRAPH Asia here. Publication years follow the venues, including early conference listings. [Scope and sources](SOURCES.md)
+
+## Browse by research area
+
+Choose a track for all its papers or a count to jump to a confidence tier within the track. Each paper has one main track.
 
 {topics}
 
-**By year**　{years}
+**Year**　{years}
 
-**By title keywords**　{lenses}
+**Title keywords**　{lenses}
 
-The main tracks assign each paper one home. Keyword collections overlap. Publication years follow the venue, including early listings for the next conference year.
+Keyword collections can overlap.
 
 ## Choosing a baseline
 
-- [Start with {strong} entries with strong resource evidence](guides/strong.md) if you need an implementation, a named code license and a checked task artifact.
-- [Browse checked artifacts](guides/files.md) to find representative model variants and the associated source files. Each row distinguishes archive inspection, parameter metadata, whole-file integrity, and publisher checksums.
-- [Find missing weights](guides/follow-up.md) to help resolve inaccessible links or incomplete model releases.
-- [Download the offline explorer](index.html) using **Download raw file**, open it in a browser, then filter by topic, year, venue and availability. Search includes project names. Results export to CSV.
+- [High confidence](guides/strong.md) entries include the implementation, a named code license and evidence for a representative model file. Check the dataset, sensor setup and model version before use.
+- Of {sources} papers with an identified implementation, [{verified} have a model file check](guides/files.md). These include {strong_files} high and {medium_files} medium confidence entries. License information or required components may still be missing.
+- Open the [offline explorer](index.html), select **Download raw file**, and open the saved HTML in a browser. Combine confidence, year, venue and track filters and export the results as CSV.
 
-A file check alone cannot establish that a model runs, reproduces a score or allows commercial use. For example, the [DynamicCity archive](https://github.com/3DTopia/DynamicCity/issues/9) contains CARLA checkpoints. Check [nuScenes compatibility](https://github.com/3DTopia/DynamicCity/issues/12) before choosing it for that dataset.
+Last resource review on **{day}**. Please include the paper ID, upstream link and review date when sending corrections.
 
-## Methods and updates
-
-[How the checks work](guides/evidence.md) · [Provenance and reuse](SOURCES.md) · [How to send a correction](CONTRIBUTING.md)
-
-The repository contains a bibliographic index and links. Authors and publishers host the papers, source code, datasets and weights. Suggested citation when referencing an entry is its paper ID, publication link, review date and the relevant upstream release.
+[Evidence guide](guides/evidence.md) · [Weights to revisit](guides/follow-up.md) · [Contribute](CONTRIBUTING.md)

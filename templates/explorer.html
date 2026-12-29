@@ -104,9 +104,11 @@ const themes={'world-models':['世界模型','World models'],panoptic:['全景�
 const labels={source:'有实现',unconfirmed:'未确认',announced:'待发布',partial:'部分公开','on-request':'需申请','project-page':'项目页','version-unclear':'版本待核','docs-data':'仅说明或数据',unavailable:'链接异常','third-party':'第三方',hardware:'硬件工具',structure:'文件已核','dataset-limited':'数据集受限','component-only':'缺少组件',filename:'仅见文件名',link:'发布链接','other-model':'仅其他权重','landing-page':'仅分享页','access-required':'访问受限','n/a':'不适用','see-repository':'查阅仓库','tensor-index':'张量目录','publisher-sha256':'作者哈希一致','full-legacy':'全文件读取','full-crc':'完整 CRC','legacy-markers':'存储标记','tensor-offsets':'张量偏移','archive-list':'压缩包目录','split-index':'分卷目录',none:'未检测'};
 const lab=k=>en?k.replaceAll('-',' '):labels[k]||k;
 const checked=r=>r.file_check!=='none', full=r=>!!r.sha256, source=r=>r.code_status==='source';
-const types={all:['全部论文','All papers',()=>true],strong:['高置信资源','Strong evidence',r=>r.resource_evidence==='strong'],code:['有公开实现','Source found',source],model:['核到模型文件','File checked',checked],whole:['完整文件校验','Full file read',full],pending:['待补权重','Weights to revisit',r=>source(r)&&!['structure','n/a'].includes(r.weights_status)],unclear:['实现待核','Code to revisit',r=>!source(r)]};
+const types={all:['全部论文','All papers',()=>true],strong:['高置信','High confidence',r=>r.resource_evidence==='strong'],medium:['中置信','Medium confidence',r=>r.resource_evidence==='source'],low:['低置信','Low confidence',r=>r.resource_evidence==='unconfirmed'],code:['有公开实现','Source found',source],model:['核到模型文件','File checked',checked],whole:['完整文件校验','Full file read',full],pending:['待补权重','Weights to revisit',r=>source(r)&&!['structure','n/a'].includes(r.weights_status)]};
 const rank=r=>r.file_check==='publisher-sha256'?0:r.weights_status==='structure'?1:checked(r)?2:source(r)?3:4;
-rows.sort((a,b)=>rank(a)-rank(b)||+b.year-Number(a.year)||a.id.localeCompare(b.id));
+const confidence={strong:['高置信','High'],source:['中置信','Medium'],unconfirmed:['低置信','Low']};
+const tierIndex=k=>Object.keys(confidence).indexOf(k);
+rows.sort((a,b)=>tierIndex(a.resource_evidence)-tierIndex(b.resource_evidence)||rank(a)-rank(b)||+b.year-Number(a.year)||a.id.localeCompare(b.id));
 const a=(u,t,css='')=>u?'<a rel="noopener noreferrer" target="_blank" class="'+css+'" href="'+esc(u)+'">'+esc(t)+'</a>':esc(t);
 function art(){
  let out='';
@@ -136,14 +138,14 @@ function init(){
  document.documentElement.lang=en?'en':'zh-CN';
  const vs=Array.from(new Set(rows.map(r=>r.venue))).sort(),ys=Array.from(new Set(rows.map(r=>r.year))).sort().reverse();
  $('stamp').textContent='RESEARCH INDEX   /   '+rows.map(r=>r.reviewed).sort().at(-1);
- $('intro').textContent=say('三维与四维占据研究索引','3D & 4D occupancy research');
+ $('intro').textContent=say('OCC 顶会顶刊论文清单','OCC conference and journal papers');
  $('summary').innerHTML=[[rows.length,'独立论文','papers'],[rows.filter(source).length,'公开实现','with code'],[rows.filter(checked).length,'模型文件已核','files checked']].map(v=>'<div class="metric"><b>'+v[0]+'</b>'+v[1+Number(en)]+'</div>').join('');
  $('help').textContent=say('核查方法','Method');$('about').textContent=say('证据说明与来源','Evidence & sources');
  $('exportText').textContent=say('导出 CSV','Export CSV');$('lang').textContent=say('EN','中文');
  $('q').placeholder=say('搜索论文、仓库或编号','Search papers, projects or IDs');$('q').setAttribute('aria-label',$('q').placeholder);
  $('heads').innerHTML=(en?['Paper','Venue','Code','Model','Details']:['论文','来源','代码','权重','证据']).map(t=>'<th>'+t+'</th>').join('');
  $('prev').textContent=say('上一页','Previous');$('next').textContent=say('下一页','Next');
- $('tip').textContent=say('文件已核表示读到模型数据，仍需验证推理和许可。','A file check does not establish inference or usage rights.');
+ $('tip').textContent=say('置信度仅衡量复现资源，仍需验证推理和许可。','A file check does not establish inference or usage rights.');
  $('notice').textContent=say('标题关键词专题可重叠。未确认的条目可能已有后续发布。','Keyword collections overlap. Releases can change after review.');
  options('topic',say('全部研究任务','All tasks'),Object.entries(tracks).map(([k,v])=>[k,k+' · '+v[+en]]));
  options('year',say('全部年份','All years'),ys.map(y=>[y,y]));options('venue',say('全部来源','All venues'),vs.map(y=>[y,y]));
@@ -159,7 +161,7 @@ function draw(){
  $('page').textContent=page+' / '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;$('export').disabled=!found.length;
  $('list').innerHTML=found.slice((page-1)*size,page*size).map(r=>{
  const badge=(k,css,u)=>'<span class="state '+css+'">'+a(u,lab(k))+'</span>';
- return '<tr><td>'+a(r.paper,r.title,'title')+'<div class="meta"><span class="tag '+r.topic+'">'+esc(tracks[r.topic][+en])+'</span>'+r.id+'</div></td><td>'+esc(r.venue)+'<div class="sub">'+r.year+'</div></td><td>'+badge(r.code_status,source(r)?'good':'',r.project)+'</td><td>'+badge(r.weights_status,r.weights_status==='structure'?'good':checked(r)||['unavailable','access-required'].includes(r.weights_status)?'warn':'',r.weights)+(checked(r)?'<div class="sub">'+esc(lab(r.file_check))+'</div>':'')+'</td><td><button class="flat" data-id="'+r.id+'" aria-label="'+r.id+' '+say('详情','Details')+'">'+say('详情','View')+'</button></td></tr>';
+ return '<tr><td>'+a(r.paper,r.title,'title')+'<div class="meta"><span class="tag '+r.topic+'">'+esc(tracks[r.topic][+en])+'</span>'+confidence[r.resource_evidence][+en]+' · '+r.id+'</div></td><td>'+esc(r.venue)+'<div class="sub">'+r.year+'</div></td><td>'+badge(r.code_status,source(r)?'good':'',r.project)+'</td><td>'+badge(r.weights_status,r.weights_status==='structure'?'good':checked(r)||['unavailable','access-required'].includes(r.weights_status)?'warn':'',r.weights)+(checked(r)?'<div class="sub">'+esc(lab(r.file_check))+'</div>':'')+'</td><td><button class="flat" data-id="'+r.id+'" aria-label="'+r.id+' '+say('详情','Details')+'">'+say('详情','View')+'</button></td></tr>';
  }).join('');
 }
 function modal(r){

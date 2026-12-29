@@ -2,6 +2,20 @@
 
 [中文首页](../README.md) · [English](../README.en.md) · [Data](../data/papers.csv)
 
+## 复现置信度怎么分
+
+每篇论文只归入一档。点击下面的档位可查看会议和期刊论文。CSV 里对应的字段是 `resource_evidence`。
+
+| 档位 | CSV 值 | 判定方法 |
+|---|---|---|
+| [🟢 高置信](strong.md) | `strong` | 已确认论文方法源码和具名代码许可证，且代表性任务权重通过文件检查。未记录仅适用于其他数据集或缺少组件等明确限制。 |
+| [🟡 中置信](medium.md) | `source` | 已确认方法源码。许可未明确、权重仅见文件名、缺少组件、版本或适用范围待核等情况都归入此档。无需独立权重的方法也可能归入此档。 |
+| [🔴 低置信](low.md) | `unconfirmed` | 未确认完整方法源码，包括目前仅见项目页、文档、数据、部分实现或发布预告的情况。 |
+
+例如，[DynamicCity 的备用压缩包](https://github.com/3DTopia/DynamicCity/issues/9)可读，但只核实了 CARLA 权重。使用 nuScenes 前请查看[作者的兼容性说明](https://github.com/3DTopia/DynamicCity/issues/12)。这类论文同时出现在[文件核查清单](files.md)和中置信清单。
+
+置信度反映公开资源的核查进度，不能用来评价论文价值。代码和权重许可要分开确认。做创新性查重时建议覆盖全部档位。
+
 ## What was checked
 
 The initial pass matched publication titles, identifiers and authors to paper pages, field indexes, repositories and model listings. A second pass targeted 231 records in tracks A and B. It looked for source code for 128 papers without a confirmed match and tested file availability for 103 papers with model leads. The remaining records retain their initial evidence level.
