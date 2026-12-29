@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OCC Paper Atlas</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a3c;--muted:#5a6e7d;--edge:#dae2e5;--sea:#09685f;--green:#dff4ed;--paper:#f3f6f6;--navy:#102d40}
+body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",Arial,sans-serif;color:var(--ink);margin:0;background:var(--paper)}
+main,header{width:min(1370px,94%);margin:auto}
+header,.h,.buttons,.line,footer,.nav{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px/1.3 Arial,sans-serif;letter-spacing:-.55px}
+button,input,select{font:inherit;color:inherit}button,a,select,summary{cursor:pointer}
+a{text-decoration:none;color:var(--sea)}a:hover{text-decoration:underline}
+button,select,.btn{background:white;min-height:38px;border:1px solid #c9d5d9;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:550;transition:background .15s}
+button:hover,select:hover,.btn:hover{background:#edf5f3;border-color:#87aca3;text-decoration:none}button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #6fbfd0;outline-offset:2px}
+#export{background:#14665f;color:white;border-color:#14665f;display:flex;align-items:center;gap:7px}#export:hover{background:#094e48}
+.hero{position:relative;overflow:hidden;isolation:isolate;color:white;background:var(--navy);border-radius:16px;padding:26px 34px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#112d40 17%,#103349 60%,#12444a);z-index:-2}
+#art{position:absolute;right:1%;top:0;width:480px;height:100%;z-index:-1}
+.over{font:600 11.5px/1.3 ui-monospace,monospace;letter-spacing:1.5px;color:#88decc}
+h1{font-size:clamp(22px,2.3vw,32px);line-height:1.28;letter-spacing:-.6px;margin:12px 0 18px}
+.metrics{display:flex;gap:0}
+.metric{font-size:13px;color:#c0d4de;padding:0 24px;border-left:1px solid #ffffff38}
+.metric:first-child{padding-left:0;border:0}
+.metric b{font:600 25px/1.3 Arial,sans-serif;margin-right:9px;color:#fff;font-variant-numeric:tabular-nums}
+.metric:nth-child(3) b{color:#95ead0}
+.panel{background:white;border-radius:14px;border:1px solid var(--edge);margin:18px auto 0;overflow:hidden}
+.toolbar{display:grid;grid-template-columns:minmax(240px,2.1fr) minmax(158px,1.1fr) minmax(96px,.6fr) minmax(108px,.8fr) minmax(146px,1fr);gap:10px;padding:18px 20px 8px}
+select{width:100%;background:white;min-height:41px;text-overflow:ellipsis;padding:8px 22px 8px 10px}
+.search{position:relative;display:flex}
+.search svg{position:absolute;top:12px;left:13px;color:#607985}
+input{width:100%;border-radius:8px;border:1px solid #c9d5d9;padding:8px 12px 8px 39px;min-height:41px}
+input::placeholder{color:#6b7e8a}
+.buttons{padding:6px 20px 16px;flex-wrap:wrap;gap:7px}
+.buttons button,button.flat{min-height:31px;padding:5px 12px;border:1px solid transparent;background:#edf2f4;color:#405967;border-radius:16px;font-size:12.5px}
+.buttons button.on{background:var(--navy);color:white}button.flat,.buttons #reset{background:none;color:var(--sea)}
+.buttons #reset{margin-left:auto}button.flat:hover,.buttons button:not(.on):hover{background:#ddedea}
+.line{border-top:1px solid var(--edge);padding:12px 20px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+#count{font-weight:700;font-variant-numeric:tabular-nums}
+#tip,.sub,footer{color:var(--muted);font-size:12px}
+#tip{max-width:870px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}
+td,th{padding:13px 16px;vertical-align:middle;overflow-wrap:anywhere}
+th{font-weight:600;color:#4d6677;font-size:12px;background:#f3f7f8;border-block:1px solid var(--edge);padding-block:9px}
+th:first-child,td:first-child{padding-left:20px}
+th:nth-child(2){width:12%}th:nth-child(3){width:13%}th:nth-child(4){width:15%}th:last-child{width:90px}
+tbody tr{border-bottom:1px solid #e4eaec}
+tbody tr:hover{background:#f6faf9}
+.title{font-size:14px;font-weight:600;line-height:1.42;color:#132f43}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:5px;color:#607684;font-size:11.5px}
+.tag,.state{border-radius:5px;padding:3px 7px;background:#e9f0f4;color:#405d70;font-weight:550;font-size:12px;display:inline-block}
+.tag{padding:1px 6px;font-size:11px}
+.tag.A{color:#275691;background:#e9f1fa}.tag.B{color:#70458e;background:#f3edfb}.tag.C{color:#80562a;background:#faf0e3}
+.good{color:#086355;background:var(--green)}.warn{background:#fff1d9;color:#854b13}
+.sub{margin-top:4px;line-height:1.42}
+td:has(.state){font-size:13px}
+.nav{justify-content:flex-end;padding:13px 20px}
+.nav span{margin-right:8px}
+footer{justify-content:space-between;padding:18px 2px 35px}
+dialog{border:1px solid #d3e0e0;border-radius:16px;color:inherit;padding:24px;width:min(660px,94vw);max-height:90vh;box-shadow:0 15px 90px #0c24313d}
+dialog::backdrop{background:#10273870}
+dialog h2{font-size:20px;line-height:1.35;margin:15px 0}
+dialog .h{justify-content:space-between}dialog h3{font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.links a{display:inline-flex;align-items:center}
+dl{display:grid;grid-template-columns:145px 1fr;gap:10px;overflow-wrap:anywhere}dt{color:var(--muted)}dd{margin:0}
+.hash{font:12px/1.6 monospace}
+.note{padding:12px;background:#eaf5f1;border-radius:8px;color:#214f49;overflow-wrap:anywhere}
+#blank{padding:30px;text-align:center}
+@media(max-width:1100px){#art{width:360px;opacity:.7;right:-5%}.metric{padding:0 16px}.toolbar{grid-template-columns:1.5fr 1fr 1fr 1fr}.search{grid-column:1/-1}th:nth-child(4){width:17%}th:last-child{width:78px}td,th{padding-inline:9px}}
+@media(max-width:790px){#art{display:none}.hero{padding:20px}.metric{display:flex;flex-direction:column;padding:0 12px;font-size:11px}.metric b{font-size:22px}.brand{font-size:16px}header{padding:12px 0}header .h{gap:5px}header button{padding:6px 9px}#help{display:none}.toolbar{grid-template-columns:1fr 1fr;padding:12px;gap:7px}.buttons{padding:0 12px 12px}.buttons button{padding:5px 9px;font-size:12px}.line{padding:10px 12px;gap:4px}main,header{width:94%}.panel{margin-top:12px}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;padding:14px 12px;align-items:start}td,td:first-child{display:block;padding:0}td:first-child{grid-column:1/-1;margin-bottom:3px}td:nth-child(2){font-size:12px;max-width:76px}td:not(:first-child) .sub{font-size:10.5px}.state{font-size:11px}td button.flat{padding:4px 7px}footer{align-items:flex-start;flex-direction:column}dialog{padding:18px}dl{grid-template-columns:102px 1fr}h1{font-size:22px}}
+@media(max-width:430px){.brand{font-size:15px;gap:6px}.brand svg{width:23px}#export svg{display:none}header button{padding:6px 8px;font-size:12px}.metric{padding:0 10px}.metric b{font-size:20px}header .h button{min-height:34px}h1{font-size:20px}.hero{padding:17px}.buttons #reset{margin-left:0}}
+</style>
+<header>
+<div class="brand"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 0 27 7 14 14 1 7Z" fill="#16a388"/><path d="M1 9 13 16 13 30 1 23Z" fill="#13364e"/><path d="M15 16 27 9 27 23 15 30Z" fill="#236e83"/></svg>OCC Paper Atlas</div>
+<div class="h"><button id="help" class="flat"></button><button id="lang"></button><button id="export"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M8 1v8m-3-3 3 3 3-3M2 10v4h12v-4"/></svg><span id="exportText"></span></button></div>
+</header>
+<main>
+<section class="hero"><svg id="art" viewBox="0 0 440 170" aria-hidden="true"></svg>
+<div class="over" id="stamp"></div><h1 id="intro"></h1>
+<div class="metrics" id="summary"></div></section>
+<section class="panel">
+<div class="toolbar"><label class="search"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7.5" cy="7.5" r="5.7"/><path d="m12 12 4.7 4.7"/></svg><input id="q" type="search" autocomplete="off"></label>
+<select id="topic"></select><select id="year"></select><select id="venue"></select><select id="lens"></select></div>
+<div class="buttons" id="pills"></div><div class="line"><span id="count" aria-live="polite"></span><span id="tip"></span></div>
+<table><thead><tr id="heads"></tr></thead><tbody id="list"></tbody></table>
+<div id="blank" hidden></div><div class="nav"><span id="page"></span><button id="prev"></button><button id="next"></button></div>
+</section><footer><span id="notice"></span><button class="flat" id="about"></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dtitle"><div class="h"><b id="did"></b><button id="close" autofocus>✕</button></div><div id="card"></div></dialog>
+<script id="db" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const rows=JSON.parse($('db').textContent);
+let en=false,page=1,kind='all',found=[],size=20;
+const say=(a,b)=>en?b:a;
+const tracks={A:['三维占据与补全','3D occupancy & SSC'],B:['四维预测与生成','4D & generation'],C:['机器人建图','Robot mapping'],D:['隐式占据场','Implicit fields'],E:['下游任务','Downstream']};
+const themes={'world-models':['世界模型','World models'],panoptic:['全景与实例','Panoptic & tracking'],'open-vocabulary':['开放词汇与语言','Open vocabulary'],generation:['生成与扩散','Diffusion & generation'],gaussians:['高斯与泼溅','Gaussians'],forecasting:['未来预测与运动','Forecasting'],supervision:['自监督与蒸馏','Self-supervision'],efficiency:['效率与稀疏方法','Efficiency']};
+const labels={source:'有实现',unconfirmed:'未确认',announced:'待发布',partial:'部分公开','on-request':'需申请','project-page':'项目页','version-unclear':'版本待核','docs-data':'仅说明或数据',unavailable:'链接异常','third-party':'第三方',hardware:'硬件工具',structure:'文件已核','dataset-limited':'数据集受限','component-only':'缺少组件',filename:'仅见文件名',link:'发布链接','other-model':'仅其他权重','landing-page':'仅分享页','access-required':'访问受限','n/a':'不适用','see-repository':'查阅仓库','tensor-index':'张量目录','publisher-sha256':'作者哈希一致','full-legacy':'全文件读取','full-crc':'完整 CRC','legacy-markers':'存储标记','tensor-offsets':'张量偏移','archive-list':'压缩包目录','split-index':'分卷目录',none:'未检测'};
+const lab=k=>en?k.replaceAll('-',' '):labels[k]||k;
+const checked=r=>r.file_check!=='none', full=r=>!!r.sha256, source=r=>r.code_status==='source';
+const types={all:['全部论文','All papers',()=>true],strong:['高置信资源','Strong evidence',r=>r.resource_evidence==='strong'],code:['有公开实现','Source found',source],model:['核到模型文件','File checked',checked],whole:['完整文件校验','Full file read',full],pending:['待补权重','Weights to revisit',r=>source(r)&&!['structure','n/a'].includes(r.weights_status)],unclear:['实现待核','Code to revisit',r=>!source(r)]};
+const rank=r=>r.file_check==='publisher-sha256'?0:r.weights_status==='structure'?1:checked(r)?2:source(r)?3:4;
+rows.sort((a,b)=>rank(a)-rank(b)||+b.year-Number(a.year)||a.id.localeCompare(b.id));
+const a=(u,t,css='')=>u?'<a rel="noopener noreferrer" target="_blank" class="'+css+'" href="'+esc(u)+'">'+esc(t)+'</a>':esc(t);
+function art(){
+ let out='';
+ for(let i=-12;i<=12;i++)out+='<path d="M'+(180+i*24)+' -10l360 190 M'+(300+i*24)+' -10l-360 190" stroke="#85d4c0" opacity=".11" stroke-width=".65"/>';
+ for(let z=0;z<=23;z++)for(let i=0;i<15;i++){
+  const j=z-i;if(j<0||j>=10)continue;
+  const n=Math.sin(2.7*i+4*j),h=Math.floor(1.3+1.2*n+5*Math.exp(-((i-6)**2+(j-3)**2)/9)+3*Math.exp(-((i-11)**2+(j-6)**2)/6));
+  if(i===8||j===6&&i<8||h<1)continue;
+  for(let k=0;k<h;k++){
+   const x=188+(i-j)*14,y=26+(i+j)*7-k*13;
+   const colors=k>=4?['#c7f5ad','#57ab84','#91d595']:k>=1?['#60dfc2','#137772','#279d8c']:['#439caa','#17536b','#256e7b'];
+   out+='<g transform="translate('+x+' '+y+')" stroke="#143e4f" stroke-width=".8"><path fill="'+colors[1]+'" d="M-13 0v12L0 19V7Z"/><path fill="'+colors[2]+'" d="M13 0v12L0 19V7Z"/><path fill="'+colors[0]+'" d="M0 -7 13 0 0 7 -13 0Z"/></g>';
+  }
+ }
+ $('art').innerHTML=out;
+}
+function options(id,label,items){
+ const select=$(id),old=select.value;
+ select.setAttribute('aria-label',label);
+ select.innerHTML='<option value="">'+esc(label)+'</option>'+items.map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+ select.value=old||'';
+}
+function pills(){
+ $('pills').innerHTML=Object.entries(types).map(([k,b])=>'<button class="'+(k===kind?'on':'')+'" aria-pressed="'+(k===kind)+'" data-type="'+k+'">'+esc(b[+en])+'</button>').join('')+'<button id="reset">'+say('重置筛选','Reset')+'</button>';
+}
+function init(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ const vs=Array.from(new Set(rows.map(r=>r.venue))).sort(),ys=Array.from(new Set(rows.map(r=>r.year))).sort().reverse();
+ $('stamp').textContent='RESEARCH INDEX   /   '+rows.map(r=>r.reviewed).sort().at(-1);
+ $('intro').textContent=say('三维与四维占据研究索引','3D & 4D occupancy research');
+ $('summary').innerHTML=[[rows.length,'独立论文','papers'],[rows.filter(source).length,'公开实现','with code'],[rows.filter(checked).length,'模型文件已核','files checked']].map(v=>'<div class="metric"><b>'+v[0]+'</b>'+v[1+Number(en)]+'</div>').join('');
+ $('help').textContent=say('核查方法','Method');$('about').textContent=say('证据说明与来源','Evidence & sources');
+ $('exportText').textContent=say('导出 CSV','Export CSV');$('lang').textContent=say('EN','中文');
+ $('q').placeholder=say('搜索论文、仓库或编号','Search papers, projects or IDs');$('q').setAttribute('aria-label',$('q').placeholder);
+ $('heads').innerHTML=(en?['Paper','Venue','Code','Model','Details']:['论文','来源','代码','权重','证据']).map(t=>'<th>'+t+'</th>').join('');
+ $('prev').textContent=say('上一页','Previous');$('next').textContent=say('下一页','Next');
+ $('tip').textContent=say('文件已核表示读到模型数据，仍需验证推理和许可。','A file check does not establish inference or usage rights.');
+ $('notice').textContent=say('标题关键词专题可重叠。未确认的条目可能已有后续发布。','Keyword collections overlap. Releases can change after review.');
+ options('topic',say('全部研究任务','All tasks'),Object.entries(tracks).map(([k,v])=>[k,k+' · '+v[+en]]));
+ options('year',say('全部年份','All years'),ys.map(y=>[y,y]));options('venue',say('全部来源','All venues'),vs.map(y=>[y,y]));
+ options('lens',say('关键词专题','Title keywords'),Object.entries(themes).map(([k,v])=>[k,v[+en]]));
+ pills();draw();
+}
+function draw(){
+ const words=$('q').value.toLowerCase().trim().split(/\s+/);
+ found=rows.filter(r=>['topic','year','venue'].every(k=>!$(k).value||r[k]===$(k).value)&&(!$('lens').value||r.tags.includes($('lens').value))&&types[kind][2](r)&&words.every(w=>[r.title,r.id,r.venue,r.project,r.note,r.tags.map(t=>themes[t].join(' ')).join(' '),tracks[r.topic].join(' ')].join(' ').toLowerCase().includes(w)));
+ const pages=Math.max(1,Math.ceil(found.length/size));page=Math.min(page,pages);
+ $('count').textContent=say('找到 '+found.length+' 篇',found.length+' papers');
+ $('blank').hidden=found.length>0;$('blank').textContent=say('没有匹配结果，请减少筛选条件。','No results. Try fewer filters.');
+ $('page').textContent=page+' / '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;$('export').disabled=!found.length;
+ $('list').innerHTML=found.slice((page-1)*size,page*size).map(r=>{
+ const badge=(k,css,u)=>'<span class="state '+css+'">'+a(u,lab(k))+'</span>';
+ return '<tr><td>'+a(r.paper,r.title,'title')+'<div class="meta"><span class="tag '+r.topic+'">'+esc(tracks[r.topic][+en])+'</span>'+r.id+'</div></td><td>'+esc(r.venue)+'<div class="sub">'+r.year+'</div></td><td>'+badge(r.code_status,source(r)?'good':'',r.project)+'</td><td>'+badge(r.weights_status,r.weights_status==='structure'?'good':checked(r)||['unavailable','access-required'].includes(r.weights_status)?'warn':'',r.weights)+(checked(r)?'<div class="sub">'+esc(lab(r.file_check))+'</div>':'')+'</td><td><button class="flat" data-id="'+r.id+'" aria-label="'+r.id+' '+say('详情','Details')+'">'+say('详情','View')+'</button></td></tr>';
+ }).join('');
+}
+function modal(r){
+ $('did').textContent=r?r.id+'   /   '+r.venue+' '+r.year:'OCC PAPER ATLAS';
+ if(r){
+  const items=[[say('研究任务','Track'),tracks[r.topic][+en]],[say('复现证据','Resource evidence'),en?r.resource_evidence:({strong:'高 · 实现、许可和模型证据齐全',source:'中 · 已确认实现，其他证据待补',unconfirmed:'低 · 方法实现待核'})[r.resource_evidence]],[say('代码','Code'),lab(r.code_status)],[say('代码许可','Code license'),lab(r.code_license)],[say('权重','Weights'),lab(r.weights_status)],[say('检查方式','File check'),lab(r.file_check)],[say('文件大小','Object size'),r.size_bytes?Number(r.size_bytes).toLocaleString()+' bytes':'—'],['SHA-256',r.sha256||'—'],[say('核查日期','Reviewed'),r.reviewed]];
+  $('card').innerHTML='<h2 id="dtitle">'+esc(r.title)+'</h2><div class="links">'+[[r.paper,'论文','Paper'],[r.project,'仓库或项目','Project'],[r.weights,'模型入口','Model'],[r.entry,'源码快照','Entry'],[r.source,'补充来源','Evidence']].filter(t=>t[0]).map(t=>a(t[0],t[1+Number(en)]+' ↗','btn')).join('')+'</div>'+(r.note?'<p class="note">'+esc(r.note)+'</p>':'')+'<dl>'+items.map(([k,v])=>'<dt>'+k+'</dt><dd class="'+(k==='SHA-256'?'hash':'')+'">'+esc(v)+'</dd>').join('')+'</dl><small>'+say('模型链接可能直接下载文件。请单独确认权重许可、数据集版本与运行环境。','Some model links start downloads. Check model terms, dataset and environment separately.')+'</small>';
+ }else{
+  $('card').innerHTML='<h2 id="dtitle">'+say('如何读这份清单','Reading the atlas')+'</h2><p>'+say('每篇论文只归入一个主分类，标题关键词可以交叉命中多个专题。高置信资源需有方法实现、可识别的代码许可和模型文件证据。硬件工具、说明页和预告分别标注。','Strong evidence requires method code, a named code license and a model file check. Title themes may overlap. Hardware tools and project pages are counted separately from method implementations.')+'</p><p>'+say('文件检查至少覆盖一个代表性模型。分段检查包括参数目录、归档文件名、张量偏移或旧格式标记。只有完整读取的文件才附 SHA-256。作者哈希一致还表示与上游发布摘要相符。','Checks cover representative model files. Partial reads inspect archive listings, parameter metadata or format markers. A digest implies a full read. Only publisher-sha256 indicates a matching upstream checksum.')+'</p><p>'+say('文件可读仍需另行验证模型能否运行及复现分数。原文、代码、数据与权重的使用条件由各自发布方决定。','Check availability, license and version before use. A file check does not demonstrate a reproduced score.')+'</p><p>'+say('论文与代码关联参考','Mappings include leads from')+' '+a('https://huggingface.co/datasets/pwc-archive/links-between-paper-and-code','Papers with Code (CC BY-SA 4.0)')+' · '+a('https://github.com/HuaiyuanXu/3D-Occupancy-Perception','3D Occupancy Perception')+' · '+a('https://github.com/lvchuandong/Awesome-Multi-Camera-3D-Occupancy-Prediction','Multi-Camera OCC')+'</p>';
+ }
+ $('modal').showModal();
+}
+$('pills').onclick=e=>{if(e.target.id==='reset'){for(const id of ['topic','year','venue','lens','q'])$(id).value='';kind='all'}else if(e.target.dataset.type)kind=e.target.dataset.type;else return;page=1;pills();draw()};
+for(const id of ['topic','year','venue','lens','q'])$(id).oninput=()=>{page=1;draw()};
+$('list').onclick=e=>{if(e.target.dataset.id)modal(rows.find(r=>r.id===e.target.dataset.id))};
+$('close').onclick=()=>$('modal').close();$('help').onclick=$('about').onclick=()=>modal();
+$('lang').onclick=()=>{en=!en;init()};
+for(const id of ['prev','next'])$(id).onclick=()=>{page+=id==='next'?1:-1;draw();document.querySelector('.panel').scrollIntoView({block:'start'})};
+$('export').onclick=()=>{
+ const keys=Object.keys(rows[0]).filter(k=>k!=='tags');
+ const lines=[keys.join(','),...found.map(r=>keys.map(k=>'"'+String(r[k]||'').replaceAll('"','""')+'"').join(','))];
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='occ-papers-'+found.length+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+art();init();
+</script>
+</html>
